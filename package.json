@@ -1,0 +1,1 @@
+{"name":"agente-voz-agenda-crm","private":true,"scripts":{"deploy":"npx wrangler deploy","dev":"npx wrangler dev --d1 DB=agente-voz-crm --port 8789","test":"node tests/e2e.mjs"},"type":"module","version":"1.0.0"}

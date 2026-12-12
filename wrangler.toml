@@ -1,0 +1,13 @@
+name = "agente-voz-agenda-crm"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Banco D1 da agenda e do CRM. O database_id é preenchido depois de criar
+# o banco "agente-voz-crm" no painel da Cloudflare.
+[[d1_databases]]
+binding = "DB"
+database_name = "agente-voz-crm"
+database_id = "15da74f9-ec5e-4b88-9388-91fb4ea32079"
+
+# O segredo VOICE_AGENT_WEBHOOK_SECRET deve ser criado em
+# Settings > Variables and Secrets. Nunca grave o valor neste arquivo.
