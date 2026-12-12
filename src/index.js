@@ -130,6 +130,14 @@ function weekdayOf(date) {
   return new Date(`${date}T12:00:00Z`).getUTCDay();
 }
 
+function todayInTimezone(timeZone) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date());
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${values.year}-${values.month}-${values.day}`;
+}
+
 // Converte data/hora local da empresa para UTC usando o fuso informado.
 function localToUtc(date, time, timeZone) {
   const [year, month, day] = date.split("-").map(Number);
@@ -431,6 +439,15 @@ async function checkAvailability(db, company, body) {
 
   const date = text(body.date);
   const preferredTime = optionalText(body.preferred_time);
+  const today = todayInTimezone(company.timezone);
+  if (date < today) {
+    return {
+      ok: false,
+      error: "data_no_passado",
+      current_date: today,
+      message: `Essa data já passou. Hoje é ${today}. Consulte novamente usando uma data a partir de hoje.`,
+    };
+  }
   const slots = [];
   let preferredAvailable = null;
 
