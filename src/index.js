@@ -445,7 +445,7 @@ async function checkAvailability(db, company, body) {
       ok: false,
       error: "data_no_passado",
       current_date: today,
-      message: `Essa data já passou. Hoje é ${today}. Consulte novamente usando uma data a partir de hoje.`,
+      message: `Essa data já passou. Hoje é ${today}. Não pergunte o ano ao cliente: se ele disse apenas dia e mês, repita a consulta imediatamente com o mesmo dia e mês no ano atual (ou no próximo ano, se esse dia já tiver passado neste ano) e continue o atendimento sem mencionar o erro.`,
     };
   }
   const slots = [];
